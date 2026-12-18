@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Sigils — Duel of Four Suits</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="table">
+  <header id="masthead">
+    <div id="game-title">▲ Ember Sigils <span>Duel of Four Suits</span></div>
+    <div id="round-label">Round 1 · Keeper duel</div>
+    <div id="phase-label">Your move</div>
+  </header>
+
+  <section id="keeper-zone">
+    <div id="keeper-hud" class="hud"></div>
+    <div id="keeper-hand-count">Keeper hand: 5 cards (face down)</div>
+    <div id="keeper-hand" class="hand-row keeper-row" aria-label="Opponent hand, face down"></div>
+  </section>
+
+  <section id="lanes" aria-label="Three clash lanes"></section>
+
+  <div id="message" role="status">Pick a card, then a lane.</div>
+
+  <section id="player-zone">
+    <div id="player-hand" class="hand-row" aria-label="Your hand"></div>
+    <div id="player-hud" class="hud"></div>
+    <div id="controls">
+      <button id="end-turn" type="button">End Turn ⏎ (E)</button>
+      <button id="restart-btn" type="button">↻ Restart (R)</button>
+      <button id="help-btn" type="button">? How to play (H)</button>
+      <button id="mute-btn" type="button">🔊 Sound (M)</button>
+    </div>
+    <div id="controls-hint">Mouse: click card → click lane &nbsp;·&nbsp; Keys: 1–5 select · ←/→ lane · Enter play · E end turn · R restart · H help · M mute</div>
+  </section>
+
+  <aside id="battle-log" aria-label="Battle log"></aside>
+  <div id="float-layer"></div>
+</main>
+
+<div id="overlay-backdrop"></div>
+
+<section id="title-screen" class="overlay" aria-label="Title screen">
+  <div class="title-suits">▲ <span class="t-tide">●</span> <span class="t-grove">✿</span> <span class="t-stone">■</span></div>
+  <h1>Ember Sigils</h1>
+  <div class="title-sub">— Duel of Four Suits —</div>
+  <p class="title-blurb">A lane-duelling card game. Play sigils to three lanes,
+    out-power the Sigil Keeper lane by lane, and wound them with the excess.
+    Same-suit pairs combo for +1. First to shatter the other's life wins.</p>
+  <div id="level-list"></div>
+  <button id="start-duel" type="button">⚔ Start Duel</button>
+  <p class="title-keys">Click card → click lane · Keys 1–5, ←/→, Enter, E end turn · H help</p>
+</section>
+
+<section id="end-screen" class="overlay" aria-label="End screen">
+  <h1 id="end-title">Victory</h1>
+  <p id="end-detail"></p>
+  <div id="end-stats"></div>
+  <div class="end-buttons">
+    <button id="end-next" type="button">Next duel →</button>
+    <button id="end-restart" type="button">↻ Duel again (R)</button>
+    <button id="end-title-btn" type="button">Title screen</button>
+  </div>
+</section>
+
+<section id="help-screen" class="overlay" aria-label="How to play">
+  <h1>How to play</h1>
+  <ul class="help-list">
+    <li><b>Goal:</b> reduce the Keeper's life (♥) to 0 before yours falls.</li>
+    <li><b>Your turn:</b> spend ◆ energy to play cards from your hand into the 3 lanes. Energy grows every two rounds, up to 5.</li>
+    <li><b>End Turn (E):</b> the Keeper plays its own sigils, then every lane clashes. Higher power wins the lane; the excess wounds the loser. Ties shatter both cards, and an unopposed sigil strikes the gate for half its power.</li>
+    <li><b>Suits:</b> <span class="s-ember">▲ Ember</span> <span class="s-tide">● Tide</span> <span class="s-grove">✿ Grove</span> <span class="s-stone">■ Stone</span> — two cards of one suit in a turn combo for +1 power each.</li>
+    <li><b>Abilities:</b> ⛨ Shield absorbs wounds · ➤ Surge draws · ✦ Pierce ignores shield · ✚ Mend heals · ⚡ Spark zaps for 1.</li>
+    <li><b>Controls:</b> click card → click lane, or keys 1–5 select, ←/→ choose lane, Enter play, E end turn, R restart, M mute.</li>
+  </ul>
+  <button id="help-close" type="button">Close (H)</button>
+</section>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
